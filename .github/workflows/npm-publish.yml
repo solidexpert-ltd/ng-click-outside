@@ -35,16 +35,17 @@ jobs:
       - name: Build package
         run: npm run build
 
+      - name: Set publish version
+        run: |
+          ANGULAR_MAJOR=$(node -p "const p=require('./package.json'); const raw=(p.devDependencies&&p.devDependencies['@angular/core'])||(p.peerDependencies&&p.peerDependencies['@angular/core']); if(!raw) throw new Error('missing @angular/core'); String(raw).replace(/^[^0-9]*/,'').split('.')[0]")
+          NEW_VERSION="${ANGULAR_MAJOR}.0.${{ github.run_number }}"
+          export NEW_VERSION
+          node -e "const fs=require('fs'); const p=require('./package.json'); p.version=process.env.NEW_VERSION; fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n'); console.log('Publish version: '+p.version)"
+
       - name: Publish to NPM
         run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if npm view "@solidexpert/ng-click-outside@${VERSION}" version >/dev/null 2>&1; then
-            echo "Version ${VERSION} already published — skipping."
-          else
-            # Prefer OIDC trusted publishing; strip token auth that blocks OIDC.
-            if [ -n "${NPM_CONFIG_USERCONFIG:-}" ] && [ -f "$NPM_CONFIG_USERCONFIG" ]; then
-              sed -i '/_authToken/d' "$NPM_CONFIG_USERCONFIG"
-            fi
-            unset NODE_AUTH_TOKEN
-            npm publish --access public
+          if [ -n "${NPM_CONFIG_USERCONFIG:-}" ] && [ -f "$NPM_CONFIG_USERCONFIG" ]; then
+            sed -i '/_authToken/d' "$NPM_CONFIG_USERCONFIG"
           fi
+          unset NODE_AUTH_TOKEN
+          npm publish --access public --tag latest
