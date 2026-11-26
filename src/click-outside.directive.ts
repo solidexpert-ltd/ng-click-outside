@@ -140,7 +140,11 @@ export class ClickOutsideDirective implements OnInit, OnChanges, OnDestroy {
     this._ngZone.run(() => this.clickOutside.emit(ev));
   }
 
-  private _shouldExclude(target): boolean {
+  private _shouldExclude(target: EventTarget | null): boolean {
+    if (!(target instanceof Node)) {
+      return false;
+    }
+
     for (let excludedNode of this._nodesExcluded) {
       if (excludedNode.contains(target)) {
         return true;
