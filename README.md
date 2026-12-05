@@ -1,5 +1,11 @@
 # Angular Click Outside
 
+<!-- solidexpert-ecosystem-start -->
+[![npm version](https://img.shields.io/npm/v/%40solidexpert%2Fng-click-outside?color=cb3837&label=npm)](https://www.npmjs.com/package/@solidexpert/ng-click-outside) [![Docs](https://img.shields.io/badge/docs-docs.solid.expert-3f78e0)](https://docs.solid.expert/library/ng-click-outside) [![Maintained by Solidexpert](https://img.shields.io/badge/maintained%20by-solid.expert-1f2937)](https://solid.expert)
+
+> **Documentation:** [https://docs.solid.expert/library/ng-click-outside](https://docs.solid.expert/library/ng-click-outside) · **npm:** [`@solidexpert/ng-click-outside`](https://www.npmjs.com/package/@solidexpert/ng-click-outside) · **GitHub:** [solidexpert-ltd/ng-click-outside](https://github.com/solidexpert-ltd/ng-click-outside) · **Website:** [solid.expert](https://solid.expert)
+<!-- solidexpert-ecosystem-end -->
+
 Angular directive for handling click events outside an element. Useful for things like reacting to clicking
 outside of a dropdown menu or modal dialog.
 
@@ -12,12 +18,16 @@ outside of a dropdown menu or modal dialog.
 
 # Angular Click Outside Compatibility
 
-| Angular Version | Compatible |
-|-----------------|------------|
-| 20.x.x          |  20.x.x    |
-| 19.x.x          |  19.x.x    |
-| 15.x.x          |  15.x.x    |
-| 14.x.x          |  14.x.x    |
+| Angular Version | Package |
+|-----------------|---------|
+| 22.x            | 22.x    |
+| 21.x            | 21.x    |
+| 20.x            | 20.x    |
+| 19.x            | 19.x    |
+| 15.x            | 15.x    |
+| 14.x            | 14.x    |
+
+The current release requires Angular 22 or newer. Install an older major when the app is still on Angular 21, 20, 19, 15, or 14.
 
 
 Like binding to a regular `click` event in a template, you can do something like this:
@@ -36,7 +46,7 @@ npm install --save @solidexpert/ng-click-outside
 
 ## Usage
 
-### Standalone Components (Angular 14+)
+### Standalone components
 
 This directive is fully standalone and can be directly imported into your components:
 

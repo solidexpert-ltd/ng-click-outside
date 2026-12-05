@@ -1,12 +1,12 @@
 {
   "name": "@solidexpert/ng-click-outside",
   "version": "21.0.0",
-  "description": "Angular directive for handling click events outside an element.",
+  "description": "Standalone Angular 22 directive for detecting clicks outside an element, ideal for dropdowns, popovers, and modals.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/solidexpert-ltd/ng-click-outside.git"
   },
-  "homepage": "https://solid.expert",
+  "homepage": "https://docs.solid.expert/library/ng-click-outside",
   "bugs": {
     "url": "https://github.com/solidexpert-ltd/ng-click-outside/issues"
   },
